@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achados e Perdidos - Escola</title>
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; background: #101114; color: white; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+      form { display: grid; gap: 12px; background: #1d2028; padding: 20px; border: 1px solid #303746; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 4px 12px #00000040; }
+      h1 { color: #ffffff; }
+      h3 { color: #70aaff; margin-top: 0; }
+      input, button { padding: 10px; font-size: 14px; border-radius: 5px; }
+      input { background: #292e38; color: white; border: 1px solid #414957; outline: none; transition: 0.2s; }
+      input:focus { border-color: #438cff; box-shadow: 0 0 5px #438cff60; }
+      input::placeholder { color: #a0a6b2; }
+      button { cursor: pointer; background: #1956a5; color: white; border: none; font-weight: bold; transition: 0.2s; }
+      button:hover { background: #2678dc; }
+      table { width: 100%; border-collapse: collapse; background: #1d2028; border-radius: 8px; overflow: hidden; }
+      th, td { border: 1px solid #343a46; padding: 10px; text-align: left; }
+      th { background: #164783; color: white; }
+      td { color: #dedede; }
+      tbody tr { transition: 0.2s; }
+      tbody tr:hover { background: #292f3b; }
+    </style>
+</head>
+<body>
+    <h1> 📦 Sistema de Achados e Perdidos</h1>
+
+    <!-- Formulário de cadastro [C - CREATE] -->
+     <form id="form-cadastro">
+        <h3>Cadastrar Novo Item Encontrado</h3>
+        <input type="text" id="titulo" placeholder="Título do item (ex: Garrafa Azul)" required>
+        <input type="text" id="descricao" placeholder="Descrição (cor, marca, detalhes...)" required>
+        <input type="text" id="local_encontrado" placeholder="Local encontrado (ex: Quadra)" required>
+        <input type="date" id="data_encontro" required>
+        <button type="submit">Cadastrar Item</button>
+     </form>
+    
+     <!-- Tabela de listagem [R - READ / U - UPDATE / D - DELETE] -->
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Descrição</th>
+            <th>Local</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <!-- O JavaScript vai preencher este tbody automaticamente -->
+        <tbody id="tabela-itens"></tbody>
+      </table>
+
+      <!-- Importa o JavaScript que faz as requisições para o Python -->
+      <script src="script.js"></script>
+</body>
+</html>
